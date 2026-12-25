@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tinta Abierta — Plataforma literaria</title>
+  <meta name="claude:search" content="Plataforma literaria Tinta Abierta: una biblioteca de poemas, relatos, frases y libros por capítulos, con lector sin distracciones, modo nocturno, autores, rincón didáctico y envío de obras por correo. Estética de papel crema, tinta negra, vino y dorado con tipografías serif.">
+  <meta name="description" content="Tinta Abierta: lee y publica poemas, escritos, frases y libros. Una comunidad de autores y lectores.">
+  <!-- Política de seguridad: solo se cargan recursos de este sitio y de Google Fonts -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z' fill='%23B08433'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="barra-progreso" id="barra-progreso" aria-hidden="true"></div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a href="#/" class="logo" aria-label="Tinta Abierta, ir al inicio">
+        <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M4 30c6-3 11-3 16 0V12C15 9 10 9 4 12z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M36 30c-6-3-11-3-16 0V12c5-3 10-3 16 0z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M20 2c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z" fill="#B08433"/>
+        </svg>
+        <span>Tinta <em>Abierta</em></span>
+      </a>
+
+      <button class="boton-menu" id="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+
+      <nav id="menu" class="menu" aria-label="Principal">
+        <a href="#/">Inicio</a>
+        <a href="#/biblioteca">Biblioteca</a>
+        <a href="#/autores">Autores</a>
+        <a href="#/aprende">Aprende</a>
+        <a href="#/acerca">Acerca de</a>
+        <a href="#/estanteria">Mi estantería</a>
+        <a href="#/publicar">Envía tu obra</a>
+      </nav>
+
+      <div class="ajustes" role="group" aria-label="Ajustes de lectura">
+        <button type="button" class="boton-icono" id="letra-menos" aria-label="Reducir tamaño de letra">A−</button>
+        <button type="button" class="boton-icono" id="letra-mas" aria-label="Aumentar tamaño de letra">A+</button>
+        <button type="button" class="boton-icono boton-icono--ancho" id="modo" aria-pressed="false" aria-label="Cambiar a modo de lectura nocturna">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1"></main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <p><strong class="pie__marca">Tinta Abierta</strong><br>
+        Un espacio creado por Heberto Chang para apreciar el arte detrás de cada palabra.
+        Cada autor conserva los derechos de su obra.</p>
+      <nav aria-label="Pie de página" class="pie__enlaces">
+        <a href="#/acerca">Acerca de</a>
+        <a href="#/acerca/normas">Normas de la comunidad</a>
+        <a href="#/acerca/contacto">Contacto</a>
+        <a href="#/acerca/privacidad">Privacidad</a>
+        <a href="#/acerca/terminos">Términos de uso</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Aviso de almacenamiento local (por ahora no usamos cookies de terceros) -->
+  <div class="cookies" id="cookies" hidden>
+    <p>Tinta Abierta guarda tus preferencias (modo nocturno, favoritos y progreso de lectura) solo en este navegador. No usamos cookies de publicidad. <a href="#/acerca/privacidad">Más información</a></p>
+    <button type="button" class="boton boton--tinta" id="cookies-ok">Entendido</button>
+  </div>
+
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
