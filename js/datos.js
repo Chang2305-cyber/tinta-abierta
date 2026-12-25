@@ -9,7 +9,7 @@
 const CONFIG = {
   nombreSitio: "Tinta Abierta",
   // Correo donde llegan los mensajes de contacto y los envíos de obras.
-  correoContacto: "tu-correo@ejemplo.com"
+  correoContacto: "hebertojosuechangsilva@gmail.com"
 };
 
 /* ---------- AUTORES ---------- */
