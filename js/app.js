@@ -134,7 +134,7 @@
           <div class="avatar ${esc(autor.color)}" aria-hidden="true">${esc(autor.iniciales)}</div>
           <div>
             <h3><a href="#/autor/${esc(autor.id)}">${esc(autor.nombre)}</a></h3>
-            <p class="suave" style="margin:0">${esc(autor.generos)} · ${obras} obras</p>
+            <p class="suave" style="margin:0">${esc(autor.generos)} · ${obras} ${obras === 1 ? "obra" : "obras"}</p>
           </div>
         </div>
         <p style="margin-top:1rem">${esc(autor.bio.length > 140 ? autor.bio.slice(0, 140) + "…" : autor.bio)}</p>
@@ -155,7 +155,7 @@
     const poemario = obraPorId("desde-que-te-fuiste");
     const destacado = poemario
       ? { id: poemario.id + "?cap=1", autor: poemario.autor, titulo: poemario.capitulos[0].titulo, texto: poemario.capitulos[0].texto, origen: poemario.titulo }
-      : obraPorId("cartografia-del-silencio");
+      : OBRAS.find((o) => o.tipo !== "libro");
     const pestana = params.get("ver") || "destacadas";
     const ordenes = {
       destacadas: [...OBRAS].sort((a, b) => (b.reacciones.encanta + b.reacciones.conmovio) - (a.reacciones.encanta + a.reacciones.conmovio)),
@@ -165,6 +165,9 @@
     const lista = (ordenes[pestana] || ordenes.destacadas).slice(0, 4);
     const fundador = autorPorId("heberto-chang");
     const delMes = AUTORES.find((a) => a.autorDelMes);
+    // Pestañas y categorías solo tienen sentido cuando hay varias obras
+    const variasObras = OBRAS.length > 3;
+    const categoriasConObras = Object.keys(TIPOS_PLURAL).filter((t) => OBRAS.some((o) => o.tipo === t));
     const pest = (id, texto) =>
       `<a href="#/?ver=${id}" ${pestana === id ? 'aria-current="page"' : ""}>${texto}</a>`;
 
@@ -182,35 +185,35 @@
               <a class="boton boton--oro" href="#/?frase=${Number(params.get("frase") || 0) + 1}">Otra frase ↻</a>
             </div>
           </div>
-          <article class="hoja revelar">
+          ${destacado ? `<article class="hoja revelar">
             <p class="antetitulo">${destacado.origen ? "Del poemario «" + esc(destacado.origen) + "»" : "Poema destacado"}</p>
             <h2><a href="#/obra/${destacado.id}">${esc(destacado.titulo)}</a></h2>
             <p class="suave">${esc(autorPorId(destacado.autor).nombre)} · ${minutosLectura(destacado.texto)} min de lectura</p>
             <p class="verso">${esc(destacado.texto.split("\n\n")[0])}</p>
             <a href="#/obra/${destacado.id}" class="boton" style="margin-top:.5rem">Seguir leyendo</a>
-          </article>
+          </article>` : ""}
         </section>
       </div>
       <div class="ornamento" aria-hidden="true"><span>❦</span></div>
 
       <section class="seccion contenedor" aria-labelledby="obras-titulo">
         <div class="encabezado-seccion">
-          <h2 id="obras-titulo">Obras para leer hoy</h2>
+          <h2 id="obras-titulo">${variasObras ? "Obras para leer hoy" : "Obras publicadas"}</h2>
           <div class="grupo-botones">
-            <nav class="pestanas" style="margin:0" aria-label="Ordenar obras">
+            ${variasObras ? `<nav class="pestanas" style="margin:0" aria-label="Ordenar obras">
               ${pest("destacadas", "Destacadas")}${pest("recientes", "Más recientes")}${pest("leidas", "Más leídas")}
-            </nav>
+            </nav>` : ""}
             <button type="button" class="boton boton--oro" data-accion="sorprendeme">✦ Sorpréndeme</button>
           </div>
         </div>
         ${rejillaObras(lista)}
-        <div class="categorias">
-          ${Object.keys(TIPOS_PLURAL).map((t) => `
+        ${categoriasConObras.length < 2 ? "" : `<div class="categorias">
+          ${categoriasConObras.map((t) => `
             <a class="categoria" href="#/biblioteca?tipo=${t}">
               <strong>${TIPOS_PLURAL[t]}</strong>
               <span class="suave">${((n) => n + (n === 1 ? " obra" : " obras"))(OBRAS.filter((o) => o.tipo === t).length)}</span>
             </a>`).join("")}
-        </div>
+        </div>`}
       </section>
 
       <section class="seccion seccion--papel" aria-label="Autores">
@@ -224,15 +227,21 @@
             <blockquote class="cita-fundador">${esc(fundador.bio)}</blockquote>
             <p style="margin-top:1.2rem"><a href="#/autor/heberto-chang"><strong>Conoce su espacio →</strong></a></p>
           </div>
-          <div class="hoja">
+          ${delMes ? `<div class="hoja">
             <p class="antetitulo">Autor del mes</p>
             <div class="autor-fila">
               <div class="avatar ${delMes.color}" aria-hidden="true">${delMes.iniciales}</div>
-              <div><h3 style="margin:0">${esc(delMes.nombre)}</h3><p class="suave" style="margin:0">${esc(delMes.generos)} · ${formatoNumero(delMes.seguidores)} seguidores</p></div>
+              <div><h3 style="margin:0">${esc(delMes.nombre)}</h3><p class="suave" style="margin:0">${esc(delMes.generos)}</p></div>
             </div>
             <p style="margin-top:1rem;font-family:var(--serif-texto)">${esc(delMes.bio)}</p>
             <div class="grupo-botones">${botonSeguir(delMes.id)}<a class="boton" href="#/autor/${delMes.id}">Ver perfil</a></div>
-          </div>
+          </div>` : `<div class="hoja">
+            <p class="antetitulo">Tu voz también cabe aquí</p>
+            <h3 style="font-size:1.6rem">¿Escribes poemas, relatos o frases?</h3>
+            <p style="font-family:var(--serif-texto);font-size:1.05rem">Tinta Abierta está abierta a nuevas voces. Envía tu obra y, si encaja con el espíritu de la página, la publicaremos con tu nombre. Tú conservas todos los derechos.</p>
+            <a class="boton boton--vino" href="#/publicar">Envía tu obra</a>
+          </div>`}
+</div>
         </div>
       </section>
 
@@ -247,9 +256,9 @@
           <a class="boton" href="#/aprende">Ir al Rincón didáctico</a>
         </div>
         <div class="reto">
-          <p class="antetitulo">Reto de escritura · Semana ${RETO.semana}</p>
+          <p class="antetitulo">Reto de escritura</p>
           <h3 style="font-size:1.8rem">${esc(RETO.enunciado)}</h3>
-          <p>Quedan ${RETO.diasRestantes} días · ${RETO.participaciones} participaciones.</p>
+          <p>Envía tu participación: las mejores aparecerán en la portada.</p>
           <a class="boton" href="#/aprende/retos">Participar en el reto</a>
         </div>
       </section>
@@ -439,7 +448,9 @@
             <blockquote class="cita-fundador">${esc(fundador.bio)}</blockquote></div>
           </div>
         </div>
-        <div class="rejilla">${AUTORES.filter((a) => !a.fundador).map(tarjetaAutor).join("")}</div>
+        ${AUTORES.some((a) => !a.fundador)
+          ? `<div class="rejilla">${AUTORES.filter((a) => !a.fundador).map(tarjetaAutor).join("")}</div>`
+          : `<div class="vacio">Pronto se sumarán nuevas voces. ¿Quieres que tu obra aparezca aquí? <a href="#/publicar"><strong>Envía tu obra</strong></a>.</div>`}
         <div id="autores-registrados"></div>
       </section>`;
   }
@@ -447,7 +458,6 @@
     const autor = autorPorId(id);
     if (!autor) return vista404();
     const obras = OBRAS.filter((o) => o.autor === id);
-    const seguidores = autor.seguidores + (siguiendo.includes(id) ? 1 : 0);
     return `
       <section class="seccion contenedor">
         <div class="autor-fila" style="align-items:flex-start;flex-wrap:wrap">
@@ -455,7 +465,7 @@
           <div style="flex:1;min-width:260px">
             ${autor.fundador ? `<p class="antetitulo">Autor fundador de Tinta Abierta</p>` : ""}
             <h1>${esc(autor.nombre)}</h1>
-            <p class="suave">${esc(autor.generos)} · ${obras.length} obras · ${formatoNumero(seguidores)} seguidores</p>
+            <p class="suave">${esc(autor.generos)} · ${obras.length} ${obras.length === 1 ? "obra" : "obras"}</p>
             <p>${autor.insignias.map((i) => `<span class="insignia">✦ ${esc(i)}</span>`).join(" ")}</p>
             ${autor.fundador ? `<blockquote class="cita-fundador">${esc(autor.bio)}</blockquote>` : `<p style="font-family:var(--serif-texto);font-size:1.1rem">${esc(autor.bio)}</p>`}
             <div class="grupo-botones" style="margin-top:1rem">${botonSeguir(autor.id)}</div>
@@ -480,10 +490,10 @@
     if (sub === "glosario") contenido = `<dl class="glosario angosto">${APRENDE.glosario.map((g) => `<dt>${esc(g.termino)}</dt><dd>${esc(g.def)}</dd>`).join("")}</dl>`;
     if (sub === "retos") contenido = `
       <div class="reto angosto">
-        <p class="antetitulo">Semana ${RETO.semana} · quedan ${RETO.diasRestantes} días</p>
+        <p class="antetitulo">Reto de escritura</p>
         <h2>${esc(RETO.enunciado)}</h2>
         <ul>${RETO.reglas.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-        <p>${RETO.participaciones} participaciones hasta ahora. Las mejores participaciones aparecerán en la portada.</p>
+        <p>Las mejores participaciones aparecerán en la portada, con el nombre de su autor.</p>
         <a class="boton" href="#/publicar?tipo=Participación en el reto">Enviar mi participación</a>
       </div>`;
     return `
@@ -667,7 +677,8 @@
     const lector = $("#lector");
     if (accion === "sorprendeme") {
       const obra = OBRAS[Math.floor(Math.random() * OBRAS.length)];
-      location.hash = "#/obra/" + obra.id;
+      const cap = obra.tipo === "libro" ? "?cap=" + (1 + Math.floor(Math.random() * obra.capitulos.length)) : "";
+      location.hash = "#/obra/" + obra.id + cap;
     }
     if (accion === "favorito" && lector) {
       const id = lector.dataset.obra;

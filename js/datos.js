@@ -1,9 +1,8 @@
 /* =========================================================
    TINTA ABIERTA — Datos de ejemplo
    Todo el contenido de la página vive en este archivo.
-   Para publicar una obra nueva, copia una de las obras de ejemplo,
-   cambia sus datos y guarda el archivo.
-   Los autores y obras de ejemplo son ficticios, salvo Heberto Chang y su poemario.
+   Para publicar una obra nueva, copia uno de los modelos que hay al
+   final de la lista OBRAS, cambia sus datos y guarda el archivo.
    ========================================================= */
 
 const CONFIG = {
@@ -19,31 +18,16 @@ const AUTORES = [
     fundador: true, seguidores: 0, generos: "Poesía y prosa",
     bio: "Soy Heberto Chang, un escritor principiante, pero amo la escritura. Esta página está creada para ser un espacio donde apreciar el arte que hay detrás de cada palabra, de cada pensamiento y de cada sentimiento que se transmite a través de un verso.",
     insignias: ["Fundador"]
-  },
-  {
-    id: "lucia-ferrer", nombre: "Lucía Ferrer", iniciales: "LF", color: "color-azul",
-    seguidores: 842, generos: "Poesía",
-    bio: "Bibliotecaria de día y poeta de madrugada. Escribe sobre la memoria, el mar y las cosas pequeñas que nadie mira.",
-    insignias: ["Primer escrito", "10 publicaciones"]
-  },
-  {
-    id: "tomas-aranda", nombre: "Tomás Aranda", iniciales: "TA", color: "color-sepia",
-    seguidores: 1210, generos: "Microrrelato y cuento", autorDelMes: true,
-    bio: "Escribe historias que caben en un suspiro. Cree que todo relato empieza con un objeto fuera de lugar.",
-    insignias: ["Primer escrito", "Autor del mes"]
-  },
-  {
-    id: "ines-valdivia", nombre: "Inés Valdivia", iniciales: "IV", color: "color-musgo",
-    seguidores: 530, generos: "Novela y ensayo breve",
-    bio: "Profesora de literatura. Trabaja en su primera novela, que publica aquí capítulo a capítulo.",
-    insignias: ["Primer escrito", "Lectora constante"]
-  },
-  {
-    id: "mateo-rios", nombre: "Mateo Ríos", iniciales: "MR", color: "color-azul",
-    seguidores: 377, generos: "Frases y aforismos",
-    bio: "Colecciona frases como otros coleccionan piedras: las que le caben en el bolsillo.",
+  }
+  /* Para agregar un autor nuevo, copia este modelo dentro de la lista
+     (pon una coma después de la llave "}" del autor anterior):
+  ,{
+    id: "nombre-apellido", nombre: "Nombre Apellido", iniciales: "NA", color: "color-azul",
+    seguidores: 0, generos: "Poesía",
+    bio: "Unas líneas sobre el autor.",
     insignias: ["Primer escrito"]
   }
+  Colores disponibles: color-vino, color-azul, color-sepia, color-musgo */
 ];
 
 /* ---------- OBRAS ----------
@@ -146,83 +130,44 @@ const OBRAS = [
         "texto": "Extrañarte se volvió costumbre,\ny buscarte...\nmi forma de no perderme del todo.\n\nSi supieras cuánto daría\npor volver a verte brillar en mi vida,\npor sentir otra vez\ncómo rompías mi oscuridad.\n\nPero aquí estoy...\naprendiendo a vivir a medias,\ncon este frío que dejaste,\ncon este mundo apagado\ndesde que tu luz se fue.\n\nDesde que te fuiste no dejo de sentir el frío de tu larga ausencia; tú eres mi única luz en la propia oscuridad de mi alma. Extrañándote cada día más y preguntándome si algún día volverás y si podrás perdonarme, cada día te pienso y me aferro a tu recuerdo porque es la única manera que me queda de que te quedes conmigo. Te extraño como las flores a la lluvia, como el sol a la luna esperando un eclipse para volver a encontrarte."
       }
     ]
-  },
-  {
-    id: "cartografia-del-silencio", tipo: "poema", titulo: "Cartografía del silencio",
-    autor: "lucia-ferrer", fecha: "2026-12-12", etiquetas: ["ausencia", "memoria"],
-    descripcion: "Un mapa para orientarse cuando alguien ya no está.",
-    lecturas: 4120, reacciones: { conmovio: 128, inspiro: 94, encanta: 211 }, color: "color-vino",
-    texto: "Dibujé en tu ausencia un mapa sin norte,\ncada calle llevaba el nombre de una pausa.\nY aprendí que el silencio también tiene puertos\ndonde atracan las palabras que no dijimos.\n\nNo hay brújula para lo que se fue,\npero hay faros:\nuna taza que nadie lava,\nuna canción a medio tararear,\nla luz de las seis entrando sin permiso.\n\nAsí me oriento ahora.\nNo hacia ti,\nsino hacia lo que aprendí a nombrar\ncuando ya no estabas."
-  },
-  {
-    id: "inventario-de-mar", tipo: "poema", titulo: "Inventario de mar",
-    autor: "lucia-ferrer", fecha: "2026-12-03", etiquetas: ["mar", "infancia"],
-    descripcion: "Lo que el mar devuelve cuando uno vuelve a la playa de la infancia.",
-    lecturas: 1630, reacciones: { conmovio: 40, inspiro: 52, encanta: 77 }, color: "color-azul",
-    texto: "Tres conchas sin dueño,\nun nombre escrito en la arena\nque la ola corrigió dos veces,\nel olor a sal en el suéter de mi padre.\n\nEl mar no guarda nada:\nlo presta.\nY uno vuelve, cada tanto,\na pagar los intereses."
-  },
-  {
-    id: "relojes-que-se-atrasan", tipo: "escrito", titulo: "Relojes que se atrasan",
-    autor: "tomas-aranda", fecha: "2026-12-15", etiquetas: ["microrrelato", "tiempo"],
-    descripcion: "En un pueblo donde las horas llegan tarde a propósito.",
-    lecturas: 3810, reacciones: { conmovio: 66, inspiro: 101, encanta: 150 }, color: "color-sepia",
-    texto: "En el pueblo de Ana, los relojes se atrasaban a propósito. No era un defecto: el relojero, viejo y terco, los ajustaba así para que nadie llegara a tiempo a las despedidas.\n\nDurante años funcionó. Los trenes partían sin pasajeros que lloraran en el andén, y las cartas de adiós llegaban cuando ya nadie recordaba por qué se habían escrito.\n\nEl día que murió el relojero, todos los relojes se pusieron en hora a la vez. Ana llegó puntual por primera vez en su vida. Y entendió, de golpe, todo lo que el viejo les había regalado."
-  },
-  {
-    id: "la-llave", tipo: "escrito", titulo: "La llave",
-    autor: "tomas-aranda", fecha: "2026-11-28", etiquetas: ["microrrelato", "misterio"],
-    descripcion: "Una llave que no abre ninguna puerta conocida.",
-    lecturas: 2240, reacciones: { conmovio: 21, inspiro: 48, encanta: 90 }, color: "color-musgo",
-    texto: "Encontré una llave en el bolsillo de un abrigo que nunca compré. La probé en todas las puertas de la casa, en el buzón, en el viejo baúl de la abuela.\n\nNo abrió nada.\n\nEsa noche, al apagar la luz, oí desde dentro del armario un clic suave, como de cerradura que cede. No me atreví a mirar. Pero desde entonces, cada mañana, el abrigo amanece un poco más gastado."
-  },
-  {
-    id: "elogio-de-la-letra-pequena", tipo: "escrito", titulo: "Elogio de la letra pequeña",
-    autor: "ines-valdivia", fecha: "2026-12-10", etiquetas: ["ensayo", "lectura"],
-    descripcion: "Un breve ensayo sobre leer con atención.",
-    lecturas: 1180, reacciones: { conmovio: 12, inspiro: 63, encanta: 44 }, color: "color-azul",
-    texto: "Lo importante casi siempre viene escrito en voz baja. En los contratos, en las cartas de amor, en los márgenes de los libros prestados. La letra pequeña es la forma que tiene el mundo de comprobar si estamos prestando atención.\n\nLeer bien no es leer rápido. Es detenerse en la coma que alguien puso con cuidado, en la palabra que no esperábamos, en el silencio que hay entre dos párrafos.\n\nQuizás por eso los buenos lectores se reconocen: caminan por la vida como quien lee una nota al pie."
-  },
-  {
-    id: "sobre-la-espera", tipo: "frase", titulo: "Sobre la espera",
-    autor: "mateo-rios", fecha: "2026-12-18", etiquetas: ["espera"],
-    descripcion: "", lecturas: 960, reacciones: { conmovio: 30, inspiro: 71, encanta: 58 }, color: "color-musgo",
-    texto: "Esperar también es una forma de escribir con los ojos."
-  },
-  {
-    id: "frases-que-se-recuerdan", tipo: "frase", titulo: "Frases que se recuerdan",
-    autor: "mateo-rios", fecha: "2026-12-14", etiquetas: ["lectura"],
-    descripcion: "", lecturas: 1420, reacciones: { conmovio: 19, inspiro: 88, encanta: 102 }, color: "color-vino",
-    texto: "Hay frases que no se leen: se recuerdan antes de terminar."
-  },
-  {
-    id: "distancia-del-verso", tipo: "frase", titulo: "La distancia del verso",
-    autor: "lucia-ferrer", fecha: "2026-12-08", etiquetas: ["poesía"],
-    descripcion: "", lecturas: 2010, reacciones: { conmovio: 44, inspiro: 120, encanta: 96 }, color: "color-sepia",
-    texto: "El verso es la distancia más corta entre dos silencios."
-  },
-  {
-    id: "la-casa-de-los-cuadernos", tipo: "libro", titulo: "La casa de los cuadernos",
-    autor: "ines-valdivia", fecha: "2026-12-16", etiquetas: ["novela", "familia", "memoria"],
-    descripcion: "Una nieta hereda la casa de su abuela y, con ella, un cuaderno por cada año que la abuela no quiso olvidar.",
-    lecturas: 5230, reacciones: { conmovio: 210, inspiro: 87, encanta: 260 }, color: "color-sepia",
-    capitulos: [
-      { titulo: "1. La herencia", texto: "Mi abuela guardaba un cuaderno por cada año que no quiso olvidar. Lo supe el día que el notario me entregó las llaves de su casa y una nota escrita con su letra inclinada: «Empieza por el de 1961».\n\nLa casa olía a naranjas y a papel húmedo. En el estudio, detrás de una cortina verde, había tres estantes llenos de cuadernos de tapas duras, cada uno con un año escrito en el lomo. No estaban todos. Faltaban años enteros, como dientes en una sonrisa vieja.\n\nBusqué el de 1961. Era azul, con las esquinas gastadas. En la primera página había una sola frase: «Hoy conocí a alguien que no es tu abuelo»." },
-      { titulo: "2. Los años que faltan", texto: "Pasé la primera noche contando. Había cuarenta y dos cuadernos, pero mi abuela vivió ochenta y siete años. Hice una lista de los años ausentes y la pegué en la pared con cinta adhesiva, como hacen los detectives en las películas.\n\nAlgunos huecos eran fáciles de entender: 1973, el año en que murió su hermano; 1988, cuando cerró la panadería. Otros no tenían explicación. ¿Qué había pasado en 1959? ¿Y en 2004, el año en que yo nací?\n\nAl amanecer, sin haber dormido, abrí de nuevo el cuaderno azul. Quería saber quién era ese alguien." },
-      { titulo: "3. El hombre del puerto", texto: "Se llamaba Andrés y vendía mapas antiguos en un puesto del puerto. Mi abuela lo describía con una precisión que me avergonzó un poco: las manos manchadas de tinta, la costumbre de silbar al revés, la forma en que doblaba los mapas «como si les tuviera miedo».\n\nDurante tres meses, según el cuaderno, ella fue cada jueves al puerto con una excusa distinta. Nunca compró un mapa. Él nunca preguntó por qué volvía.\n\nLa última entrada de 1961 decía: «Hoy me regaló uno sin cobrármelo. Es un mapa de un lugar que no existe». Y debajo, pegado con cuidado, había un pedazo de papel amarillento con una costa dibujada a mano." }
-    ]
   }
+
+  /* ===== MODELOS PARA PUBLICAR OBRAS NUEVAS =====
+     Copia el modelo que necesites, pégalo justo debajo de "const OBRAS = [",
+     quítale las marcas de comentario y cambia los datos. Cada obra termina
+     con "}," (llave y coma). El "id" no puede repetirse ni llevar espacios o tildes.
+
+  {
+    id: "titulo-del-poema", tipo: "poema", titulo: "Título del poema",
+    autor: "heberto-chang", fecha: "2026-12-31", etiquetas: ["amor"],
+    descripcion: "Una línea que resuma el poema.",
+    lecturas: 0, reacciones: { conmovio: 0, inspiro: 0, encanta: 0 }, color: "color-azul",
+    texto: "Primer verso,\nsegundo verso.\n\nUna línea en blanco (\\n\\n) separa estrofas."
+  },
+  {
+    id: "titulo-del-relato", tipo: "escrito", titulo: "Título del relato",
+    autor: "heberto-chang", fecha: "2026-12-31", etiquetas: ["relato"],
+    descripcion: "Una línea que resuma el relato.",
+    lecturas: 0, reacciones: { conmovio: 0, inspiro: 0, encanta: 0 }, color: "color-sepia",
+    texto: "Primer párrafo.\n\nSegundo párrafo."
+  },
+  {
+    id: "nombre-de-la-frase", tipo: "frase", titulo: "Nombre de la frase",
+    autor: "heberto-chang", fecha: "2026-12-31", etiquetas: ["vida"],
+    descripcion: "", lecturas: 0, reacciones: { conmovio: 0, inspiro: 0, encanta: 0 }, color: "color-musgo",
+    texto: "La frase completa."
+  },
+  */
 ];
 
 /* ---------- FRASES DEL DÍA (rotan cada día) ---------- */
 const FRASES_DIA = [
   { texto: "Hay personas que llegan y se van, y hay otras que se vuelven eternas sin quererlo.", autor: "Heberto Chang" },
   { texto: "Te extraño como las flores a la lluvia, como el sol a la luna esperando un eclipse para volver a encontrarte.", autor: "Heberto Chang" },
-  { texto: "Escribir es dejar una puerta entreabierta para que otro entre a habitarte.", autor: "Inés Valdivia" },
-  { texto: "Hay frases que no se leen: se recuerdan antes de terminar.", autor: "Mateo Ríos" },
-  { texto: "El verso es la distancia más corta entre dos silencios.", autor: "Lucía Ferrer" },
-  { texto: "Todo relato empieza con un objeto fuera de lugar.", autor: "Tomás Aranda" },
-  { texto: "Esperar también es una forma de escribir con los ojos.", autor: "Mateo Ríos" }
-];
+  { texto: "Eras mi claridad en medio del caos, mi refugio en los días grises.", autor: "Heberto Chang" },
+  { texto: "Y te amo en silencio, donde duele más, en lo que no fue... y ya nunca será.", autor: "Heberto Chang" },
+  { texto: "Desde que te fuiste, el reloj aprendió a caminar más lento.", autor: "Heberto Chang" }
+]
 
 /* ---------- RINCÓN DIDÁCTICO ---------- */
 const APRENDE = {
@@ -268,7 +213,6 @@ const APRENDE = {
 };
 
 const RETO = {
-  semana: 51, diasRestantes: 4, participaciones: 57,
   enunciado: "Escribe un poema de ocho versos sobre una ventana que nadie abre.",
   reglas: ["Máximo 8 versos.", "Usa al menos un recurso literario (metáfora, anáfora…).", "Envíala desde «Envía tu obra» eligiendo «Participación en el reto»."]
 };
