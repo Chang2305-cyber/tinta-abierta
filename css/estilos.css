@@ -222,3 +222,4 @@ textarea { min-height: 140px; resize: vertical; }
 .ayuda { font-size: .85rem; color: var(--suave); margin: 0; }
 .error { color: #A3242F; font-weight: 500; min-height: 1.4em; margin: 0; }
 html.nocturno .error { color: #F2A3AB; }
+.capitulos__parte { margin: 1rem 0 .2rem; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--vino); font-weight: 600; }

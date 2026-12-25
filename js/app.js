@@ -112,7 +112,8 @@
   function tarjetaObra(obra) {
     const autor = autorPorId(obra.autor);
     const extracto = obra.tipo === "libro" ? obra.descripcion : obra.texto.split("\n")[0];
-    const etiquetaTipo = obra.tipo === "libro" ? `Libro · ${obra.capitulos.length} capítulos` : TIPOS[obra.tipo];
+    const etiquetaTipo = obra.tipo !== "libro" ? TIPOS[obra.tipo]
+      : obra.formato === "verso" ? `Poemario · ${obra.capitulos.length} poemas` : `Libro · ${obra.capitulos.length} capítulos`;
     return `
       <article class="tarjeta revelar">
         <a href="#/obra/${esc(obra.id)}">
@@ -120,7 +121,7 @@
           <div class="tarjeta__cuerpo">
             <h3>${esc(obra.titulo)}</h3>
             <p class="tarjeta__extracto">«${esc(extracto.length > 110 ? extracto.slice(0, 110).trim() + "…" : extracto)}»</p>
-            <p class="tarjeta__meta"><span>${esc(autor.nombre)}</span><span>${minutosLectura(textoCompleto(obra))} min · ${formatoNumero(obra.lecturas)} lecturas</span></p>
+            <p class="tarjeta__meta"><span>${esc(autor.nombre)}</span><span>${minutosLectura(textoCompleto(obra))} min${obra.lecturas ? " · " + formatoNumero(obra.lecturas) + " lecturas" : ""}</span></p>
           </div>
         </a>
       </article>`;
@@ -150,7 +151,11 @@
     const dia = Math.floor(Date.now() / 86400000);
     const indice = (dia + Number(params.get("frase") || 0)) % FRASES_DIA.length;
     const frase = FRASES_DIA[indice];
-    const destacado = obraPorId("cartografia-del-silencio");
+    // Si existe el poemario del fundador, la portada muestra su primer poema
+    const poemario = obraPorId("desde-que-te-fuiste");
+    const destacado = poemario
+      ? { id: poemario.id + "?cap=1", autor: poemario.autor, titulo: poemario.capitulos[0].titulo, texto: poemario.capitulos[0].texto, origen: poemario.titulo }
+      : obraPorId("cartografia-del-silencio");
     const pestana = params.get("ver") || "destacadas";
     const ordenes = {
       destacadas: [...OBRAS].sort((a, b) => (b.reacciones.encanta + b.reacciones.conmovio) - (a.reacciones.encanta + a.reacciones.conmovio)),
@@ -178,7 +183,7 @@
             </div>
           </div>
           <article class="hoja revelar">
-            <p class="antetitulo">Poema destacado</p>
+            <p class="antetitulo">${destacado.origen ? "Del poemario «" + esc(destacado.origen) + "»" : "Poema destacado"}</p>
             <h2><a href="#/obra/${destacado.id}">${esc(destacado.titulo)}</a></h2>
             <p class="suave">${esc(autorPorId(destacado.autor).nombre)} · ${minutosLectura(destacado.texto)} min de lectura</p>
             <p class="verso">${esc(destacado.texto.split("\n\n")[0])}</p>
@@ -323,25 +328,27 @@
     const enFavoritos = favoritos.includes(obra.id);
     const miReaccion = misReacciones[obra.id];
     const url = location.href.split("#")[0] + "#/obra/" + obra.id;
+    const nombreCap = obra.formato === "verso" ? "Poema" : "Capítulo";
 
     let cuerpo;
-    if (obra.tipo === "frase") cuerpo = `<blockquote class="lector__texto lector__texto--frase">“${esc(texto)}”</blockquote>`;
+    if (esLibro && obra.formato === "verso") cuerpo = `<div class="lector__texto">${esc(texto)}</div>`;
+    else if (obra.tipo === "frase") cuerpo = `<blockquote class="lector__texto lector__texto--frase">“${esc(texto)}”</blockquote>`;
     else if (obra.tipo === "poema") cuerpo = `<div class="lector__texto">${esc(texto)}</div>`;
     else cuerpo = `<div class="lector__texto lector__texto--prosa">${texto.split("\n\n").map((p) => `<p>${esc(p)}</p>`).join("")}</div>`;
 
     return `
       <article class="lector contenedor angosto" id="lector" data-obra="${esc(obra.id)}" data-cap="${cap}">
         ${esLibro && guardado && guardado.cap !== cap && !params.get("cap") ? `
-          <div class="continuar"><span>Te quedaste en el <strong>capítulo ${guardado.cap}</strong>.</span>
+          <div class="continuar"><span>Te quedaste en «<strong>${esc(obra.capitulos[guardado.cap - 1].titulo)}</strong>».</span>
           <a class="boton boton--vino" href="#/obra/${esc(obra.id)}?cap=${guardado.cap}">Continuar leyendo</a></div>` : ""}
-        <div class="lector__portada ${esc(obra.color)}" role="img" aria-label="Ilustración de portada de ${esc(obra.titulo)}">${esc(TIPOS[obra.tipo])}</div>
+        <div class="lector__portada ${esc(obra.color)}" role="img" aria-label="Ilustración de portada de ${esc(obra.titulo)}">${obra.formato === "verso" ? "Poemario" : esc(TIPOS[obra.tipo])}</div>
         <p class="antetitulo"><a href="#/biblioteca?tipo=${obra.tipo}">${esc(TIPOS_PLURAL[obra.tipo])}</a></p>
         <h1 class="lector__titulo">${esc(obra.titulo)}</h1>
         <p class="lector__meta">
           <span>Por <a href="#/autor/${autor.id}"><strong>${esc(autor.nombre)}</strong></a></span>
           <span>${formatoFecha(obra.fecha)}</span>
           <span>${minutosLectura(texto)} min de lectura</span>
-          <span>${formatoNumero(obra.lecturas)} lecturas</span>
+          ${obra.lecturas ? `<span>${formatoNumero(obra.lecturas)} lecturas</span>` : ""}
         </p>
         ${obra.descripcion ? `<p class="suave" style="font-style:italic">${esc(obra.descripcion)}</p>` : ""}
 
@@ -353,17 +360,18 @@
 
         ${esLibro ? `
           <details class="capitulos" ${cap === 1 && !guardado ? "open" : ""}>
-            <summary>Índice · Capítulo ${cap} de ${total}</summary>
-            <ol>${obra.capitulos.map((c, i) => `<li><a href="#/obra/${esc(obra.id)}?cap=${i + 1}" ${i + 1 === cap ? 'aria-current="page"' : ""}>${esc(c.titulo)}</a></li>`).join("")}</ol>
+            <summary>Índice · ${obra.formato === "verso" ? "Poema" : "Capítulo"} ${cap} de ${total}</summary>
+            ${indiceCapitulos(obra, cap)}
           </details>
+          ${obra.capitulos[cap - 1].parte ? `<p class="antetitulo">${esc(obra.capitulos[cap - 1].parte)}</p>` : ""}
           <h2>${esc(obra.capitulos[cap - 1].titulo)}</h2>` : ""}
 
         ${cuerpo}
 
         ${esLibro ? `
           <nav class="navegacion-capitulos" aria-label="Capítulos">
-            ${cap > 1 ? `<a class="boton" href="#/obra/${esc(obra.id)}?cap=${cap - 1}">← Capítulo anterior</a>` : "<span></span>"}
-            ${cap < total ? `<a class="boton boton--vino" href="#/obra/${esc(obra.id)}?cap=${cap + 1}">Capítulo siguiente →</a>` : `<span class="suave">Fin de los capítulos publicados</span>`}
+            ${cap > 1 ? `<a class="boton" href="#/obra/${esc(obra.id)}?cap=${cap - 1}">← ${nombreCap} anterior</a>` : "<span></span>"}
+            ${cap < total ? `<a class="boton boton--vino" href="#/obra/${esc(obra.id)}?cap=${cap + 1}">${nombreCap} siguiente →</a>` : `<span class="suave">Fin ${obra.formato === "verso" ? "del poemario" : "de los capítulos publicados"}</span>`}
           </nav>` : ""}
 
         <section aria-label="Reacciones">
@@ -380,6 +388,18 @@
         <p class="derechos">© ${new Date(obra.fecha).getFullYear()} ${esc(autor.nombre)}. Todos los derechos reservados. El autor conserva los derechos de esta obra; no se permite copiarla sin su permiso.
           <a href="#/acerca/contacto?reporte=${esc(obra.id)}">Reportar contenido inapropiado</a></p>
       </article>`;
+  }
+
+  // Índice de un libro; si los capítulos tienen "parte", se agrupan por partes
+  function indiceCapitulos(obra, cap) {
+    const enlace = (c, i) => `<li><a href="#/obra/${esc(obra.id)}?cap=${i + 1}" ${i + 1 === cap ? 'aria-current="page"' : ""}>${esc(c.titulo)}</a></li>`;
+    if (!obra.capitulos.some((c) => c.parte)) return `<ol>${obra.capitulos.map(enlace).join("")}</ol>`;
+    const grupos = [];
+    obra.capitulos.forEach((c, i) => {
+      if (!grupos.length || grupos[grupos.length - 1].parte !== c.parte) grupos.push({ parte: c.parte, inicio: i + 1, items: [] });
+      grupos[grupos.length - 1].items.push(enlace(c, i));
+    });
+    return grupos.map((g) => `<p class="capitulos__parte">${esc(g.parte)}</p><ol start="${g.inicio}">${g.items.join("")}</ol>`).join("");
   }
 
   // Barra de progreso y punto guardado del lector
@@ -547,7 +567,7 @@
         <p class="suave">Tus obras guardadas y lecturas en curso (se guardan en este navegador).</p>
         ${enCurso.length ? `<h2>Seguir leyendo</h2><div class="rejilla" style="margin-bottom:2.5rem">${enCurso.map((o) => `
           <div class="ficha"><h3><a href="#/obra/${esc(o.id)}?cap=${progreso[o.id].cap}">${esc(o.titulo)}</a></h3>
-          <p class="suave" style="margin:0">Capítulo ${progreso[o.id].cap} de ${o.capitulos.length}</p></div>`).join("")}</div>` : ""}
+          <p class="suave" style="margin:0">${esc(o.capitulos[progreso[o.id].cap - 1].titulo)} · ${progreso[o.id].cap} de ${o.capitulos.length}</p></div>`).join("")}</div>` : ""}
         <h2>Guardadas</h2>
         ${guardadas.length ? rejillaObras(guardadas) : `<div class="vacio">Aún no guardas obras. Usa «☆ Guardar en mi estantería» mientras lees.</div>`}
       </section>`;

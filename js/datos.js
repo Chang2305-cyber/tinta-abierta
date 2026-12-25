@@ -3,7 +3,7 @@
    Todo el contenido de la página vive en este archivo.
    Para publicar una obra nueva, copia una de las obras de ejemplo,
    cambia sus datos y guarda el archivo.
-   Todos los autores (salvo Heberto Chang) y las obras son ficticios.
+   Los autores y obras de ejemplo son ficticios, salvo Heberto Chang y su poemario.
    ========================================================= */
 
 const CONFIG = {
@@ -51,6 +51,102 @@ const AUTORES = [
    texto: los saltos de línea (\n) se respetan como versos.
    En "escrito", un párrafo vacío (\n\n) separa párrafos. */
 const OBRAS = [
+  /* ===== Obra de Heberto Chang (poemario en 5 partes, 14 poemas) =====
+     "formato: verso" respeta los saltos de línea en cada capítulo. */
+  {
+    "id": "desde-que-te-fuiste",
+    "tipo": "libro",
+    "formato": "verso",
+    "titulo": "Desde que te fuiste hasta que te encuentre",
+    "autor": "heberto-chang",
+    "fecha": "2026-12-25",
+    "etiquetas": [
+      "amor",
+      "ausencia",
+      "memoria",
+      "poesía"
+    ],
+    "descripcion": "Poemario en cinco partes: un primer amor nacido en los pasillos de la secundaria, un error que no se pudo deshacer y la espera de volver a encontrarse.",
+    "lecturas": 0,
+    "reacciones": {
+      "conmovio": 0,
+      "inspiro": 0,
+      "encanta": 0
+    },
+    "color": "color-vino",
+    "capitulos": [
+      {
+        "parte": "Parte I — El origen y la gracia",
+        "titulo": "El día que te conocí",
+        "texto": "Aún recuerdo aquel pasillo viejo,\nlas risas jóvenes rompiendo el silencio,\nlos cuadernos llenos de sueños pequeños\ny mis ojos perdidos... hasta encontrarte a ti\nen medio del tiempo.\n\nFue en secundaria, cuando el mundo era inmenso,\ncuando amar parecía un invento imposible,\npero bastó una mirada tuya\npara volver eterno un instante tan simple.\n\nLlevabas la luz tranquila en la sonrisa,\ncomo quien no sabe el poder que posee,\ny en tu manera de hablar tan serena\nhabía una paz que aún mi alma no comprende.\n\nEl día que te conocí\nel ruido del mundo dejó de importarme,\nporque entre tantas personas y tantos caminos,\nsentí que mis ojos acababan de hallarte."
+      },
+      {
+        "parte": "Parte I — El origen y la gracia",
+        "titulo": "Tu belleza y tu luz",
+        "texto": "Tenías esa belleza que no se explica,\nla que no depende de espejos ni de adornos,\nporque eras hermosa incluso en silencio,\nincluso distraída, incluso soñando sola en el fondo.\n\nTus ojos guardaban universos enteros,\ntu cabello danzaba con el viento despacio,\ny tu voz... Dios mío, tu voz tan dulce\nhacía parecer más pequeño el cansancio.\n\nPero no fue solo tu belleza la que me venció aquella mañana;\nfue tu inteligencia brillando en cada palabra,\nla manera en que resolvías la vida sonriendo,\ncomo si dentro de ti existiera magia.\n\nEras creativa como una tarde de lluvia,\nsegura de ti misma aunque el mundo dudara,\ny yo admiraba en secreto tu fuerza\nmientras fingía que mi corazón no temblaba."
+      },
+      {
+        "parte": "Parte I — El origen y la gracia",
+        "titulo": "El paso de las estaciones",
+        "texto": "A veces pienso que nunca te dije\ntodo lo que provocabas en mi alma,\nque nunca supiste que tus pasos por el aula\ndejaban mi corazón sin calma.\n\nPorque mientras otros miraban el reloj esperando irse,\nyo esperaba cualquier excusa para verte,\npara escuchar tu risa una vez más\ny sentir que la vida tenía suerte.\n\nY aunque los años pasaron despacio,\naunque la vida cambió de estaciones,\ntodavía guardo aquel recuerdo intacto\ncomo quien protege sus más sinceros amores.\n\nPorque hay personas que llegan y se van,\ny hay otras que se vuelven eternas sin quererlo,\ny tú... tú te quedaste viviendo en mi memoria\ndesde aquel día hermoso en que pude conocerte."
+      },
+      {
+        "parte": "Parte I — El origen y la gracia",
+        "titulo": "Amor a primera vista",
+        "texto": "Tal vez nunca vuelva a existir\nuna sensación tan pura y tan perfecta,\ncomo aquella tarde de secundaria\ncuando descubrí que el amor sí tenía tu nombre... y tu esencia.\n\nRecuerdo el día que te conocí: fue el día más hermoso de mi vida, fue un precioso regalo conocerte; el destino me dio la más grande definición de amor a primera vista. Y ahora que te fuiste, recuerdo la primera vez que te conocí, y me aferro a ese recuerdo como un hombre que se ahoga se aferra a su poco oxígeno."
+      },
+      {
+        "parte": "Parte II — El umbral y la retirada",
+        "titulo": "El eco de mi error",
+        "texto": "Te fuiste en un segundo, en una mala palabra,\nen una frase torpe que aún mi pecho desgarra.\nNo fue falta de amor, ni ausencia de querer;\nfue un error tan humano... que no supe detener.\n\nTu mirada pedía un gesto diferente,\ny yo, ciego de orgullo, respondí inconsciente.\nNo medí el silencio que vino después,\nni el peso infinito de aquel «ya no es».\n\nHoy cargo en mis manos lo que no dije bien,\nlas letras que hirieron lo que amaba también,\ny en cada recuerdo tu risa se va,\ncomo luz que se apaga... y no vuelve jamás.\n\nÉramos tan jóvenes, tan llenos de sol,\ny bastó una respuesta para romperlo en dos.\nQuedó en el aire un «si tan solo...» perdido,\ny un «perdóname» eterno que nunca fue oído."
+      },
+      {
+        "parte": "Parte III — La tormenta y la ausencia",
+        "titulo": "Mi tormenta eterna",
+        "texto": "Desde que te fuiste, mi cielo no se despeja;\nmis días se volvieron días de una tormenta sin tregua,\ny en medio de este desconcertante ruido\ndescubro el silencio de saber que eras tú mi única luz.\n\nQué cruel es esta vida que te alejó de mi lado,\ndejando mis tardes cubiertas de una infinita oscuridad,\ny qué hermosa es a la vez...\ncuando apaga el mundo y me presta tus ojos al llegar la noche.\n\n¿Por qué? Porque es solo ahí... en mis sueños\ndonde puedo volver a verte,\nahí donde el tiempo perdona y el abrazo sí alcanza;\ny así paso las horas entre el sol que me falta\ny la tregua bendita de cerrarlo de nuevo.\n\nSi alguna vez el alba decide ser un poquito más justa,\nojalá... te traiga de vuelta en un suspiro.\nMientras tanto, me quedo en el borde del sueño,\ncuidando el único lugar donde todavía te quedas."
+      },
+      {
+        "parte": "Parte III — La tormenta y la ausencia",
+        "titulo": "La espera y el silencio",
+        "texto": "Desde que te fuiste,\nel reloj aprendió a caminar más lento,\ncomo si cada segundo pesara\nel oro de un recuerdo que ya no encuentra.\n\nLas tazas de café se enfriaron en la espera\ny el aire de la tarde se volvió una pregunta;\nbusco tu rostro en la luz que desespera,\nen la penumbra que a mis sombras se junta.\n\nNo es que el mundo se haya detenido,\nes que el color se fue marchando contigo;\nmi corazón es un cuarto desatendido\ndonde el silencio es mi único testigo.\n\nTe extraño con la calma de lo que ya no vuelve,\ncon la nostalgia dulce de lo que fue verdad;\nun hilo de seda que el tiempo no disuelve,\nhabitando el centro de mi soledad."
+      },
+      {
+        "parte": "Parte III — La tormenta y la ausencia",
+        "titulo": "El frío de tu larga ausencia",
+        "texto": "Desde que te fuiste,\nlos días ya no tienen prisa,\nse quedan suspendidos...\ncomo si también te buscaran.\n\nHay un frío instalado en mi pecho;\nno es el clima,\nno es la noche,\neres tú...\nhaciendo falta donde más dolías.\n\nPorque antes de ti,\ntodo era oscuro.\nSilencios largos,\ncaminos sin sentido,\nun mundo donde nada brillaba.\n\nY llegaste tú,\ncomo la única luz\ncapaz de encender mi vida,\nla chispa que le dio nombre\na todo lo que sentía."
+      },
+      {
+        "parte": "Parte III — La tormenta y la ausencia",
+        "titulo": "Claridad en el caos",
+        "texto": "Eras mi claridad en medio del caos,\nmi refugio en los días grises,\nmi razón para creer\nque incluso la oscuridad\npodía tener belleza.\n\nPero te fuiste...\ny con tu partida\nse apagó todo.\n\nAhora camino entre sombras\nque llevan tu nombre,\nrecordando cómo iluminabas\ncada rincón de mí.\n\nTe pienso todos los días,\nen cada instante vacío,\nen cada canción que duele más\nporque ya no estás.\n\nY es extraño...\nser joven y sentir este peso,\ncomo si el tiempo no avanzara\ndesde el momento en que te perdí."
+      },
+      {
+        "parte": "Parte IV — La confesión y el «hubiera»",
+        "titulo": "Ceniza y reproche",
+        "texto": "Aún guardo el eco de tu nombre en el viento;\naunque mis manos ya no sepan a ti,\ndesde que te fuiste vivo en este intento\nde ser ceniza de un fuego que fue miel.\n\nDesde que te fuiste mi corazón no ha vuelto a latir,\nmi alma no ha vuelto a sonreír\ny mi mente cada día espera tu llegada.\n\nDesde que te fuiste cada día te extraño más, cada día me reprocho a mí mismo ese tonto error, cada día me castigo con el recuerdo de lo que pudo haber sido. Desde que te fuiste mi vida ya no tiene color, mi mundo ya no tiene sentido; me aferro a mis recuerdos desesperado para que no te vayas de ahí. Desde que te fuiste, amada mía, es como si el destino me hubiera castigado, porque si tú no estás mi vida no tiene sentido."
+      },
+      {
+        "parte": "Parte IV — La confesión y el «hubiera»",
+        "titulo": "Las frases que nunca te dije",
+        "texto": "Las frases que nunca te dije\nse me quedaron guardadas en el pecho,\ncomo cartas sin destino ni final,\nlas palabras que en silencio te hice\ny que nunca pude pronunciar.\n\nTe quise en cada instante sin medida,\nen los días de sol y en tempestad,\npero fui cobarde con el alma herida,\ny hoy me pesa toda esa verdad.\n\nEras luz en mi mundo tan oscuro,\nmi refugio, mi paz, mi claridad,\ny ahora camino solo e inseguro,\nrecordando lo que no supe dar.\n\nQuise decirte: «quédate conmigo»,\nque en tus ojos encontré mi hogar,\nque sin ti el tiempo es un castigo\ny mi risa aprendió a callar.\n\nQuise decirte que eras mi vida,\nque en tu voz descansaba mi ser,\npero el miedo ganó la partida,\ny hoy me duele no habértelo hecho ver."
+      },
+      {
+        "parte": "Parte IV — La confesión y el «hubiera»",
+        "titulo": "El nudo y la segunda oportunidad",
+        "texto": "Te pienso cada noche callada,\ncuando el mundo parece dormir,\ny en mi mente tu risa guardada\nvuelve lenta a sobrevivir.\n\nEres ese recuerdo que no olvido,\nesa herida que no quiere cerrar,\nel «hubiera» que llevo conmigo,\nla historia que no supe cuidar.\n\nSi el tiempo me diera otra oportunidad,\nno habría silencio ni temor,\nte diría sin miedo la verdad:\nque siempre fuiste el amor de mi amor.\n\nY aunque ya no estés aquí a mi lado,\nni tus manos me puedan tocar,\nen mi pecho tu nombre ha quedado...\ncomo un eco que no va a callar.\n\nDesde que te fuiste mi garganta es un nudo, tal vez atorada por todas esas frases que no te dije por cobarde y que el tiempo me ha hecho pagar, porque me ha impuesto el castigo del «hubiera» mientras me trae de vuelta tu recuerdo. Y si tal vez el destino me diera oportunidad, no fallaría, y con voz firme y la mano en el pecho te diría todas aquellas frases que nunca te dije."
+      },
+      {
+        "parte": "Parte IV — La confesión y el «hubiera»",
+        "titulo": "La tarde de septiembre",
+        "texto": "Ahora el alma pesa como noche sin luna,\ncomo culpa que arde y no encuentra ninguna\nforma de volver a ese instante fugaz,\ndonde todo era nuestro... y yo lo dejé atrás.\n\nSi el tiempo escuchara este ruego tardío,\nvolvería a ese instante, cambiaría el vacío;\npero solo me queda aprender a sentir\nque a veces un error... es perder y vivir.\n\nY te amo en silencio, donde duele más,\nen lo que no fue... y ya nunca será.\n\nRecuerdo ese día, tarde de septiembre: tú estabas tan bella, tan llena de energía, y yo tan perdido y vacío, pero al mismo tiempo tan enamorado. Por eso maldigo el momento en que mi boca fue mi propia sentencia, el momento en que yo mismo me condené. Ahora, desde que te fuiste, vivo con el peso de mi error sobre mi alma, alma que te anhela y te extraña, que vive sumida en el dolor de lo que nunca fue y lo que nunca será."
+      },
+      {
+        "parte": "Parte V — La vigilia",
+        "titulo": "Vivir a medias y el eclipse",
+        "texto": "Extrañarte se volvió costumbre,\ny buscarte...\nmi forma de no perderme del todo.\n\nSi supieras cuánto daría\npor volver a verte brillar en mi vida,\npor sentir otra vez\ncómo rompías mi oscuridad.\n\nPero aquí estoy...\naprendiendo a vivir a medias,\ncon este frío que dejaste,\ncon este mundo apagado\ndesde que tu luz se fue.\n\nDesde que te fuiste no dejo de sentir el frío de tu larga ausencia; tú eres mi única luz en la propia oscuridad de mi alma. Extrañándote cada día más y preguntándome si algún día volverás y si podrás perdonarme, cada día te pienso y me aferro a tu recuerdo porque es la única manera que me queda de que te quedes conmigo. Te extraño como las flores a la lluvia, como el sol a la luna esperando un eclipse para volver a encontrarte."
+      }
+    ]
+  },
   {
     id: "cartografia-del-silencio", tipo: "poema", titulo: "Cartografía del silencio",
     autor: "lucia-ferrer", fecha: "2026-12-12", etiquetas: ["ausencia", "memoria"],
@@ -119,6 +215,8 @@ const OBRAS = [
 
 /* ---------- FRASES DEL DÍA (rotan cada día) ---------- */
 const FRASES_DIA = [
+  { texto: "Hay personas que llegan y se van, y hay otras que se vuelven eternas sin quererlo.", autor: "Heberto Chang" },
+  { texto: "Te extraño como las flores a la lluvia, como el sol a la luna esperando un eclipse para volver a encontrarte.", autor: "Heberto Chang" },
   { texto: "Escribir es dejar una puerta entreabierta para que otro entre a habitarte.", autor: "Inés Valdivia" },
   { texto: "Hay frases que no se leen: se recuerdan antes de terminar.", autor: "Mateo Ríos" },
   { texto: "El verso es la distancia más corta entre dos silencios.", autor: "Lucía Ferrer" },
